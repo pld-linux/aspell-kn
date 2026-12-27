@@ -3,14 +3,16 @@ Summary(pl.UTF-8):	Słownik języka kannada dla aspella
 Name:		aspell-kn
 Version:	0.01
 %define	subv	1
-Release:	3
+Release:	4
 License:	GPL v2+
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/kn/aspell6-kn-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/kn/aspell6-kn-%{version}-%{subv}.tar.bz2
 # Source0-md5:	0359676017bf18a761b02346d3cc3253
 URL:		http://aspell.net/
-BuildRequires:	aspell >= 3:0.60
-Requires:	aspell >= 3:0.60
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
